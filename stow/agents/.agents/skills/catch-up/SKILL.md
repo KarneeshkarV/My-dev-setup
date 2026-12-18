@@ -1,6 +1,7 @@
 ---
 name: catch-up
-description: Trigger this if the user says 'catch up' or 'catch me up'.
+description: "Get back into flow on an old thread or clear it out. Run only when the user invokes /catch-up."
+disable-model-invocation: true
 ---
 
 # Catch Up

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Catch Up"
+  short_description: "Get back into flow on an old thread or clear it out"
+policy:
+  allow_implicit_invocation: false
