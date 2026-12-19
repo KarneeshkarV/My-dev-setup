@@ -36,4 +36,9 @@ Handle the task and verification yourself by default. Do not spawn subagents exc
 - If a supply-chain scanner has flagged this machine, assume every token that touched it (GitHub, npm, AI providers, cloud, CI/CD, deploy) is exposed. Rotate before further work on sensitive repos.
 
 
+## Git & Worktrees
+- Before codebase audits, architecture plans, or rebases, run `git fetch` and `git pull --ff-only` when clean on the default branch.
+- After a PR merges, or after push/handoff from a disposable task worktree, delete the task worktree only if `git status --short` is clean and all commits are pushed.
+- Never delete dirty or unpushed worktrees.
+
 Be thorough in your analysis and bold in your recommendations

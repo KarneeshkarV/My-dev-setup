@@ -30,10 +30,17 @@ branch conflicts.
   the user's inbox. When you stop (ready, blocked, or asking the user a question),
   call `unwatch_pull_request` first. A merge or close ends the watch on its
   own.
-- **"Stopped watching, could not read it"** usually means GitHub's rate limit
-  is used up. Run `gh api rate_limit --jq .resources.graphql` before you
-  watch again. If `remaining` is near 0, wait for `reset` with one background
-  command, then watch again. Never watch again in a tight loop.
+- **"Stopped watching, could not read it"** means either a GitHub account auth
+  mismatch or an exhausted rate limit.
+  - First check `gh auth status` against the repo owner (`KarneeshkarV` for
+    `KarneeshkarV/*` and `TheFarmerIn/*`; `karneeshkarPhillipCap` for
+    `karneeshkarPhillipCap/*`). If the active account cannot read the repo, call
+    `unwatch_pull_request` and stop re-watching; switch accounts
+    (`gh auth switch --user <account>`) or pass the matching `GH_TOKEN` to
+    inspect and update via CLI/REST instead of looping `watch_pull_request`.
+  - Otherwise run `gh api rate_limit --jq .resources.graphql` before you watch
+    again. If `remaining` is near 0, wait for `reset` with one background
+    command, then watch again. Never watch again in a tight loop.
 
 ### Everywhere else: `pr-wait`
 
