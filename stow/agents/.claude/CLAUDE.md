@@ -1,7 +1,7 @@
 Always talk in ASD-STE100 simplified technical english and say only what needs to be said. report only the elements needed for me to make the right decisions, explained clearly
 Handle the task and verification yourself by default. Do not spawn subagents except for necessary independent reviews or when I explicitly ask you to.
 ## Package Managers & Environment
-- This system is Arch Linux + Omarchy. Use the omarchy skill for desktop, Hyprland, waybar, walker, terminal, or theme config work.
+- This machine is `omen` (`karserver`), Ubuntu 24.04.5 LTS (not Arch/Omarchy), treated as a remote desktop for remote work, not a local laptop.
 - Check package.json and lockfiles before assuming a package manager. Use uv for Python, not pip or venv.
 - JavaScript/TypeScript installs use pnpm. Bun is a fallback only when pnpm cannot be made to work; say why before you switch.
 
@@ -35,6 +35,23 @@ Handle the task and verification yourself by default. Do not spawn subagents exc
 - Do not run `npx <pkg>` for arbitrary or unfamiliar packages. npx bypasses the release-age policy. Use `pnpm dlx <pkg>` or install the tool as a devDependency.
 - If a supply-chain scanner has flagged this machine, assume every token that touched it (GitHub, npm, AI providers, cloud, CI/CD, deploy) is exposed. Rotate before further work on sensitive repos.
 
+
+## Host: omen (`karserver`)
+- Specs: Ubuntu 24.04.5 LTS, 16 vCPU, 15 GiB RAM, NVIDIA RTX 3060 (6 GiB), Tailscale `100.77.24.6` (`omen.tail263417.ts.net`).
+- Treat this machine as a remote desktop for remote work, not a local laptop and not Arch/Omarchy.
+- Run heavy jobs (Docker builds, test suites, backtests, video renders) under `nice -n 15 ionice -c3`.
+- Cap pytest at `pytest -n 2`, and run at most one heavy build, test, or delegate at a time.
+- Stop and remove every disposable container/compose stack (`docker compose down -v` or `docker rm -f`), dev server, and temp render frame you started before finishing.
+- Leave long-lived services untouched.
+
+## Previews, Auth & CLI Tools (`omen`)
+- Expose dev servers and web UIs over Tailscale (`100.77.24.6` / `omen.tail263417.ts.net`) by default, using mock or simulated data feeds unless live data is requested.
+- Use `ngrok` only when asked for an external public URL.
+- Google (`gog`): run `source ~/.secrets` first so `GOG_KEYRING_PASSWORD` is set.
+- GitHub (`gh`): use `KarneeshkarV` for `KarneeshkarV/*` and `TheFarmerIn/*`; use `karneeshkarPhillipCap` for `karneeshkarPhillipCap/*`.
+- Check `gh auth status` or pass matching `GH_TOKEN` before PR/API writes.
+- WhatsApp (`wacli`): run `wacli sync` before reading recent messages, and send attachments with the user's exact caption verbatim.
+- Figma: inspect Figma URLs with `agent-browser`, not raw HTTP fetch.
 
 ## Git & Worktrees
 - Before codebase audits, architecture plans, or rebases, run `git fetch` and `git pull --ff-only` when clean on the default branch.
