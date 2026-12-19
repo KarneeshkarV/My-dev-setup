@@ -1,6 +1,6 @@
 ---
 name: unslop
-description: Cut AI tells from any writing. Must always apply.
+description: Cut AI tells from any writing. Use for all prose you write: replies, docs, comments, commit messages and PR text.
 ---
 
 # Unslop

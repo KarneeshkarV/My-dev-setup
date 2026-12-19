@@ -1,5 +1,5 @@
 ---
-description: Use Grok Build CLI from Codex, especially headless/scripted runs with `grok -p` or `grok --single`, model selection for Grok 4.5 and Composer 2.5, deep reasoning via `--effort`/`--reasoning-effort`, JSON output, session resume/continue, auto-approval, worktrees, and checking local Grok CLI flags.
+description: Use Grok Build CLI from a coding agent, especially headless/scripted runs with `grok -p` or `grok --single`, model selection for Grok 4.5 and Composer 2.5, deep reasoning via `--effort`/`--reasoning-effort`, JSON output, session resume/continue, auto-approval, worktrees, and checking local Grok CLI flags.
 metadata:
     github-path: grok-cli
     github-ref: refs/heads/main
@@ -9,7 +9,7 @@ name: grok-cli
 ---
 # Grok CLI
 
-Use this skill when the user wants Codex to delegate a coding, analysis, or automation task to Grok Build, run Grok in headless mode, choose between Grok models, or explain Grok CLI flags.
+Use this skill when the user wants the agent to delegate a coding, analysis, or automation task to Grok Build, run Grok in headless mode, choose between Grok models, or explain Grok CLI flags.
 
 ## Headless Quick Start
 
