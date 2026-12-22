@@ -48,3 +48,15 @@ to babysit it, continue with the `babysit-pr` skill.
 
 Do not post a follow-up PR comment unless it serves the user's request. When a
 comment is needed, use the `leaving-pr-comments` skill.
+
+## Broken-CI hosts (local CI fallback)
+
+- Forgejo (`34.136.228.138`, runner queues stall) and GitHub repos under `karneeshkarPhillipCap/*` (Actions blocked by billing/spending limit) will not run remote CI.
+- Run the repo's CI checks locally (typecheck, lint, tests, build) before filing.
+- Include the exact local commands and a short pass summary in the PR description, and do not wait on remote CI for those hosts.
+- Keep waiting on remote CI for `KarneeshkarV/*` repos where Actions work.
+
+## PR packaging
+
+- Keep DB and schema migrations in a separate PR from feature, behavior, or UI changes.
+- For performance, backtest, or metric PRs, include measured before/after numbers and the exact command or dataset in the PR description.
