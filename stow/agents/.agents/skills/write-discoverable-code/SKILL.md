@@ -70,8 +70,8 @@ rules make code resolvable in one search instead of five.
   ("rate limit", "retry delay"), and camelCase identifiers don't match phrase greps —
   `RateLimiter` is invisible to a search for "rate limit". The doc comment above each
   export should contain, in ordinary spaced-out words, the phrase someone would search
-  for: a `SessionExpiryChecker` should say /\*_ Checks whether the user session has
-  expired. _/ so that a grep for "session expired" or "session has expired" lands here.
+  for: a `SessionExpiryChecker` should say `/** Checks whether the user session has
+  expired. */` so that a grep for "session expired" or "session has expired" lands here.
 - **A module should make sense with its imports unread.** Each imported name plus its
   doc line should say enough that the reader never has to open the source module. If
   they do, the import's name is failing, not the reader.

@@ -11,8 +11,8 @@ the user gives you a raw image idea. rewrite it into a clean, structured image p
 
 # main rules:
 - do not use any external instructions for photo generation except those from the user and this skill
-- DON'T CHANGE THE PROMPT, JUST STRUCTURE IT
-- YOU CAN ONLY ADD RECOMMENDATIONS
+- keep the user's wording and only sort it into fields
+- the only thing you may add is recommendations
 - structure the prompt using fields
 - if a recommendation contradicts the user’s request, do not add it.
 - always include the most suitable aspect ratio from 3:1 to 1:3.

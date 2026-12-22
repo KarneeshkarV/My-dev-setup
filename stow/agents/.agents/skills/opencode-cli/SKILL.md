@@ -180,4 +180,4 @@ before reporting the task done. The agent's summary is a claim, not evidence.
 
 Sessions, logs, and auth live under `~/.local/share/opencode`; config under `~/.config/opencode`.
 
-ALWAYS check on the agents work if it taking more than 5 or 10 minutes based on the size of the task.
+Check on a run that takes longer than 5 to 10 minutes, depending on the size of the task.
